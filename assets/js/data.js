@@ -5,28 +5,28 @@ var KZ = (window.KZ = window.KZ || {});
 
 KZ.teachers = [
   {
-    slug: "mona-abdelrahman", name: { ar: "منى عبد الرحمن", en: "Mona Abdelrahman" },
+    slug: "mona-abdelrahman", photo: "teacher-mona", name: { ar: "منى عبد الرحمن", en: "Mona Abdelrahman" },
     role: { ar: "حلويات شرقية", en: "Oriental pastry" }, mono: "م", tone: "",
     bio: { ar: "بدأت في مطبخ بيتها، ثم عملت ١٢ سنة في محلات حلويات القاهرة. تشرح الكنافة والبسبوسة بالوزن والحرارة، وتقول إن السر كله في العجينة الصامدة والقطر البارد.",
             en: "She started in her home kitchen, then spent 12 years in Cairo pastry shops. She teaches kunafa and basbousa by weight and temperature, and says the secret is a firm dough and cold syrup." },
     rating: 4.9, students: 1480, specialties: { ar: ["كنافة", "بسبوسة", "بقلاوة", "قطر"], en: ["Kunafa", "Basbousa", "Baklava", "Syrup"] }
   },
   {
-    slug: "karim-fathy", name: { ar: "كريم فتحي", en: "Karim Fathy" },
+    slug: "karim-fathy", photo: "teacher-karim", name: { ar: "كريم فتحي", en: "Karim Fathy" },
     role: { ar: "مطبخ مصري", en: "Egyptian kitchen" }, mono: "ك", tone: "m2",
     bio: { ar: "شيف تنفيذي في مطعم مصري في وسط البلد، يتعامل مع ٣٠٠ طبق يومياً. يعلّم أطباق البيت المصرية بالطريقة اللي تخليها تطلع كل يوم بنفس الطعم، مش بالحظ.",
             en: "Executive chef at a downtown Cairo restaurant, running 300 plates a day. He teaches Egyptian home cooking the way that makes it come out the same every time, not by luck." },
     rating: 4.8, students: 1260, specialties: { ar: ["كشري", "ملوخية", "محشي", "طواجن"], en: ["Koshari", "Molokhia", "Mahshi", "Tagen"] }
   },
   {
-    slug: "salma-elhag", name: { ar: "سلمى الحاج", en: "Salma Elhag" },
+    slug: "salma-elhag", photo: "teacher-salma", name: { ar: "سلمى الحاج", en: "Salma Elhag" },
     role: { ar: "عجين ومخبوزات", en: "Dough and bread" }, mono: "س", tone: "m3",
     bio: { ar: "خبّازة ومدرّبة على العجين المخمّر. تعمل مع مطاحن محلية وتعلّم الفرق بين الخميرة والدقيق والماء بمقادير مضبوطة، وخبز بلدي يطلع كل مرة سليم.",
             en: "A baker and sourdough trainer who works with local mills. She teaches the balance of yeast, flour and water by exact weight, and a baladi loaf that comes out right every time." },
     rating: 4.9, students: 990, specialties: { ar: ["خبز بلدي", "فينو", "خمير ساوردو", "معجنات"], en: ["Baladi bread", "Fino", "Sourdough", "Pastries"] }
   },
   {
-    slug: "youssef-shaker", name: { ar: "يوسف شاكر", en: "Youssef Shaker" },
+    slug: "youssef-shaker", photo: "teacher-youssef", name: { ar: "يوسف شاكر", en: "Youssef Shaker" },
     role: { ar: "مشاوي وقهوة مختصة", en: "Grill and specialty coffee" }, mono: "ي", tone: "m4",
     bio: { ar: "اشتغل ٩ سنوات على الشواية في مطاعم مشاوي، ثم بدأ محمصة قهوة صغيرة. يعلّم التحكم في الحرارة ووقت الراحة، وطريقة تحضير القهوة المختصة في البيت.",
             en: "Nine years on the grill in mashawi restaurants, then a small coffee roastery. He teaches heat control and resting time, and how to brew specialty coffee at home." },
@@ -52,7 +52,7 @@ KZ.levels = {
 
 KZ.courses = [
   {
-    slug: "kitchen-basics-knife", category: "basics", level: "beginner",
+    slug: "kitchen-basics-knife", photo: "course-knife", category: "basics", level: "beginner",
     title: { ar: "أساسيات المطبخ: السكين والتقطيع", en: "Kitchen basics: knife and prep" },
     summary: { ar: "قبل أي وصفة: إمساك السكين صح، وتقطيع متساوي، وتنظيم محطة العمل.", en: "Before any recipe: hold the knife right, cut evenly, and set up your station." },
     art: "art-knife.svg", price: 450, oldPrice: 600, minutes: 240, rating: 4.9, reviews: 312,
@@ -74,7 +74,7 @@ KZ.courses = [
     ]
   },
   {
-    slug: "baladi-bread", category: "bakery", level: "beginner",
+    slug: "baladi-bread", photo: "course-bread", category: "bakery", level: "beginner",
     title: { ar: "عجين الخبز البلدي والفينو", en: "Baladi and fino bread" },
     summary: { ar: "عجينة واحدة، ثلاث نتايج: خبز بلدي، فينو، وصمون. بالوزن والحرارة.", en: "One dough, three results: baladi, fino and rolls. By weight and temperature." },
     art: "art-bread.svg", price: 390, oldPrice: 480, minutes: 210, rating: 4.9, reviews: 268,
@@ -95,7 +95,7 @@ KZ.courses = [
     ]
   },
   {
-    slug: "egyptian-everyday", category: "egyptian", level: "intermediate",
+    slug: "egyptian-everyday", photo: "course-egyptian", category: "egyptian", level: "intermediate",
     title: { ar: "أطباق مصرية لكل يوم", en: "Egyptian dishes for every day" },
     summary: { ar: "كشري، ملوخية، محشي، وطواجن: نفس الطعم كل مرة، بمقادير مضبوطة.", en: "Koshari, molokhia, mahshi and tagen: the same taste every time, measured." },
     art: "art-pot.svg", price: 590, oldPrice: 750, minutes: 300, rating: 4.8, reviews: 421,
@@ -116,7 +116,7 @@ KZ.courses = [
     ]
   },
   {
-    slug: "oriental-sweets", category: "sweets", level: "intermediate",
+    slug: "oriental-sweets", photo: "course-sweets", category: "sweets", level: "intermediate",
     title: { ar: "الحلويات الشرقية: كنافة وبسبوسة", en: "Oriental sweets: kunafa and basbousa" },
     summary: { ar: "قطر بالعيار، كنافة مقرمشة، وبسبوسة طرية من أول مرة.", en: "Syrup by the measure, crisp kunafa, and soft basbousa on the first try." },
     art: "art-sweets.svg", price: 650, oldPrice: 820, minutes: 270, rating: 4.9, reviews: 389,
@@ -136,7 +136,7 @@ KZ.courses = [
     ]
   },
   {
-    slug: "mediterranean-healthy", category: "healthy", level: "beginner",
+    slug: "mediterranean-healthy", photo: "course-salad", category: "healthy", level: "beginner",
     title: { ar: "مطبخ البحر المتوسط الصحي", en: "Healthy Mediterranean kitchen" },
     summary: { ar: "أكل خفيف ومشبع: سلطات، حبوب، سمك، وتوابل تفرق فعلاً.", en: "Light food that fills: salads, grains, fish, and spices that matter." },
     art: "art-salad.svg", price: 490, oldPrice: 620, minutes: 240, rating: 4.8, reviews: 214,
@@ -156,7 +156,7 @@ KZ.courses = [
     ]
   },
   {
-    slug: "grill-mastery", category: "grill", level: "advanced",
+    slug: "grill-mastery", photo: "course-grill", category: "grill", level: "advanced",
     title: { ar: "المشاوي: تحكم في الحرارة", en: "Grill mastery: heat control" },
     summary: { ar: "شوي على الفحم والغاز: مناطق حرارة، وقت راحة، وقشرة صح.", en: "Charcoal and gas: heat zones, resting, and the right crust." },
     art: "art-grill.svg", price: 750, oldPrice: 950, minutes: 210, rating: 4.7, reviews: 176,
@@ -176,7 +176,7 @@ KZ.courses = [
     ]
   },
   {
-    slug: "celebration-cakes", category: "sweets", level: "intermediate",
+    slug: "celebration-cakes", photo: "course-cake", category: "sweets", level: "intermediate",
     title: { ar: "الكيك والتورتة للمناسبات", en: "Cakes for occasions" },
     summary: { ar: "كيك ثابت النتيجة، كريمة متماسكة، وتزيين بسيط وشكله حلو.", en: "Reliable sponge, stable cream, and simple decoration that looks good." },
     art: "art-sweets.svg", price: 720, oldPrice: 900, minutes: 300, rating: 4.8, reviews: 231,
@@ -196,7 +196,7 @@ KZ.courses = [
     ]
   },
   {
-    slug: "specialty-coffee", category: "coffee", level: "beginner",
+    slug: "specialty-coffee", photo: "course-coffee", category: "coffee", level: "beginner",
     title: { ar: "القهوة المختصة في البيت", en: "Specialty coffee at home" },
     summary: { ar: "من الحبة للفنجان: طحن، نسبة، وقت، وماء. من غير أجهزة غالية.", en: "Bean to cup: grind, ratio, time, water. Without expensive gear." },
     art: "art-coffee.svg", price: 420, oldPrice: 540, minutes: 180, rating: 4.9, reviews: 198,
@@ -218,11 +218,11 @@ KZ.courses = [
 ];
 
 KZ.testimonials = [
-  { name: { ar: "هبة مصطفى", en: "Heba Mostafa" }, role: { ar: "متعلمة — القاهرة", en: "Learner — Cairo" }, mono: "ه", tone: "m2", rating: 5,
+  { name: { ar: "هبة مصطفى", en: "Heba Mostafa" }, role: { ar: "متعلمة — القاهرة", en: "Learner — Cairo" }, photo: "learner-heba", mono: "ه", tone: "m2", rating: 5,
     body: { ar: "أول مرة أعمل كشري والطعم طلع زي بيت أمي. الفرق إن كل حاجة كانت بالوزن، فمفيش تخمين.", en: "First time I made koshari and it tasted like my mother's. The difference was everything by weight, so nothing was guesswork." } },
-  { name: { ar: "أحمد الجندي", en: "Ahmed Elgendy" }, role: { ar: "متعلم — الإسكندرية", en: "Learner — Alexandria" }, mono: "أ", tone: "m3", rating: 5,
+  { name: { ar: "أحمد الجندي", en: "Ahmed Elgendy" }, role: { ar: "متعلم — الإسكندرية", en: "Learner — Alexandria" }, photo: "learner-ahmed", mono: "أ", tone: "m3", rating: 5,
     body: { ar: "كنت بجرب أخبز سنتين من غير نتيجة. درس العجين بالحرارة والنسب حلّ الموضوع من أول أسبوع.", en: "I tried baking for two years with no luck. The lesson on dough temperature and ratios fixed it in one week." } },
-  { name: { ar: "نور الشريف", en: "Nour Elsherif" }, role: { ar: "متعلمة — المنصورة", en: "Learner — Mansoura" }, mono: "ن", tone: "m4", rating: 5,
+  { name: { ar: "نور الشريف", en: "Nour Elsherif" }, role: { ar: "متعلمة — المنصورة", en: "Learner — Mansoura" }, photo: "learner-nour", mono: "ن", tone: "m4", rating: 5,
     body: { ar: "أحلى حاجة إن المعلم بيرد على الأسئلة تحت الدرس. سألت عن الكنافة اللي بتلزق ورد عليّا في نفس اليوم.", en: "The best part is the teacher answering under each lesson. I asked about kunafa sticking and got an answer the same day." } }
 ];
 

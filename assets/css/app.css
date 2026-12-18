@@ -120,36 +120,54 @@ body.nav-open .burger span::after{top:0;transform:rotate(-45deg)}
 .stars{display:inline-flex;gap:2px;vertical-align:-2px}
 .stars svg{width:14px;height:14px;fill:var(--gold)}
 
-/* 3D scene */
-.scene{position:relative;perspective:1300px;perspective-origin:50% 42%;min-height:clamp(380px,44vw,520px);display:grid;place-items:center;isolation:isolate}
-.scene-halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFE3EC,#FFEFF4 62%,rgba(255,239,244,0) 72%);filter:blur(6px);z-index:-1}
-.orbit{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(216,50,94,.22);transform:rotateX(72deg) rotateZ(8deg);animation:spin 34s linear infinite}
-.orbit.o2{width:70%;border-style:solid;border-color:rgba(216,50,94,.12);animation-duration:24s;animation-direction:reverse}
-@keyframes spin{to{transform:rotateX(72deg) rotateZ(368deg)}}
-.deck{position:relative;width:min(92%,400px);aspect-ratio:1/1.04;transform-style:preserve-3d;
-  transform:rotateX(var(--rx,7deg)) rotateY(var(--ry,-13deg));transition:transform .45s var(--ease);
-  animation:float 9s ease-in-out infinite}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
-.card3d{position:absolute;background:#fff;border-radius:26px;box-shadow:0 40px 70px -34px rgba(120,20,55,.5),0 2px 0 rgba(255,255,255,.9) inset;overflow:hidden;border:1px solid rgba(255,255,255,.7)}
-.card3d.back{inset:8% 6% 10% 12%;transform:translateZ(-70px) rotateY(9deg) rotateX(-3deg);opacity:.85;background:#FFF3F7}
-.card3d.mid{inset:4% 10% 6% 6%;transform:translateZ(-30px) rotateY(-6deg);opacity:.95;background:#FFF8FA}
-.card3d.front{inset:0;transform:translateZ(40px)}
-.card3d .thumb{height:52%;background:linear-gradient(160deg,#FFF2F6,#FBDCE6);display:grid;place-items:center;overflow:hidden}
-.card3d .thumb img{width:112%;height:112%;object-fit:cover}
+/* hero visual: a real photograph first, CSS 3D only where it is earned */
+.scene{position:relative;height:clamp(380px,42vw,500px);isolation:isolate}
+.scene-halo{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFE3EC,#FFEFF4 62%,rgba(255,239,244,0) 72%);filter:blur(6px);z-index:-1}
+.orbit{display:none}
+.portrait{position:absolute;inset-block-start:0;inset-inline-start:0;width:min(58%,290px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 26px 56px -26px rgba(120,20,55,.45);z-index:0}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.deck{position:absolute;inset-block-end:2%;inset-inline-end:0;width:min(56%,300px);z-index:2}
+.card3d{position:relative;background:#fff;border-radius:26px;box-shadow:0 30px 60px -30px rgba(120,20,55,.45);overflow:hidden;border:1px solid rgba(255,255,255,.85)}
+.card3d.back,.card3d.mid{display:none}
+.card3d .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--blush-100)}
+.card3d .thumb img{width:100%;height:100%;object-fit:cover}
 .card3d .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
 .card3d .cat{font-size:.72rem;font-weight:600;color:var(--rose-600)}
 .card3d .name{font-family:var(--font-display);font-weight:700;font-size:1.06rem;line-height:1.4}
 .card3d .row{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:2px}
 .card3d .price{font-family:var(--font-display);font-weight:800;color:var(--ink);font-size:1rem}
-.float-badge{position:absolute;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:18px;padding:10px 15px;box-shadow:0 20px 40px -22px rgba(120,20,55,.55);font-size:.82rem;font-weight:600;white-space:nowrap}
+.float-badge{position:absolute;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:18px;padding:10px 15px;box-shadow:0 20px 40px -22px rgba(120,20,55,.55);font-size:.82rem;font-weight:600;white-space:nowrap;z-index:3}
 .float-badge .mono{width:30px;height:30px;font-size:.72rem}
-.badge-rating{inset-block-start:2%;inset-inline-start:-6%;transform:translateZ(110px);animation:floatB 7s ease-in-out infinite}
-.badge-students{inset-block-end:8%;inset-inline-end:-8%;transform:translateZ(95px);animation:floatB 8.5s .6s ease-in-out infinite}
+.badge-rating{inset-block-start:-7%;inset-inline-end:-5%}
+.badge-students{inset-block-end:-8%;inset-inline-start:-8%}
 .badge-students b{font-family:var(--font-display);font-size:1rem}
 .badge-students span{color:var(--muted);font-weight:500}
+
+/* the 3D upgrade, switched on by app.js only on capable viewports */
+.scene.is-3d{perspective:1300px;perspective-origin:50% 42%}
+.scene.is-3d .orbit{display:block;position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(216,50,94,.22);transform:rotateX(72deg) rotateZ(8deg);animation:spin 34s linear infinite}
+.scene.is-3d .orbit.o2{width:70%;border-style:solid;border-color:rgba(216,50,94,.12);animation-duration:24s;animation-direction:reverse}
+@keyframes spin{to{transform:rotateX(72deg) rotateZ(368deg)}}
+.scene.is-3d .deck{transform-style:preserve-3d;transform:rotateX(var(--rx,7deg)) rotateY(var(--ry,-13deg));transition:transform .45s var(--ease);animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.scene.is-3d .deck.is-paused{animation-play-state:paused}
+.scene.is-3d .card3d.back,.scene.is-3d .card3d.mid{display:block;position:absolute;inset:0}
+.scene.is-3d .card3d.back{transform:translateZ(-70px) rotateY(9deg) rotateX(-3deg);opacity:.9;background:#FFF3F7}
+.scene.is-3d .card3d.mid{transform:translateZ(-30px) rotateY(-6deg);opacity:.95;background:#FFF8FA}
+.scene.is-3d .card3d.front{transform:translateZ(40px)}
+.scene.is-3d .portrait{transform:translateZ(-40px)}
+.scene.is-3d .badge-rating{transform:translateZ(110px);animation:floatB 7s ease-in-out infinite}
+.scene.is-3d .badge-students{transform:translateZ(95px);animation:floatB 8.5s .6s ease-in-out infinite}
 @keyframes floatB{0%,100%{translate:0 0}50%{translate:0 -9px}}
-.steam{position:absolute;inset-block-start:-5%;inset-inline-start:36%;width:104px;transform:translateZ(130px);opacity:.9;animation:floatB 6s ease-in-out infinite}
-.steam path{stroke:#fff;stroke-width:5;stroke-linecap:round;fill:none;filter:drop-shadow(0 6px 10px rgba(190,60,100,.25))}
+
+/* photos */
+.avatar{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--blush-200)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-teacher .avatar{width:46px;height:46px}
+.quote-by .avatar{width:40px;height:40px}
+.teacher-full .avatar{width:72px;height:72px}
+.teacher-card .avatar{width:58px;height:58px}
+.detail .teacher .avatar{width:34px;height:34px}
 
 /* ============ partners ============ */
 .partners{background:#fff;border-block:1px solid var(--line);padding:24px 0;overflow:hidden}
@@ -195,11 +213,13 @@ body.nav-open .burger span::after{top:0;transform:rotate(-45deg)}
 .course-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
 .course-card:hover{transform:translateY(-6px);box-shadow:var(--sh-3);border-color:#F8CBD9}
 .course-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--blush-100)}
+.course-media picture{display:block;width:100%;height:100%}
 .course-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .course-card:hover .course-media img{transform:scale(1.07)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.74rem;font-weight:600;line-height:1.4}
 .chip-level{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:rgba(255,255,255,.93);color:var(--rose-700);backdrop-filter:blur(6px);box-shadow:var(--sh-1)}
 .chip-price{position:absolute;inset-block-end:12px;inset-inline-end:12px;background:rgba(36,16,25,.82);color:#fff;backdrop-filter:blur(6px);font-family:var(--font-display);font-size:.86rem}
+.course-summary{font-size:.92rem;color:var(--muted);line-height:1.8}
 .course-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
 .course-cat{font-size:.75rem;font-weight:600;color:var(--rose-600)}
 .course-title{font-family:var(--font-display);font-weight:700;font-size:1.14rem;line-height:1.45}
@@ -318,6 +338,7 @@ body.nav-open .burger span::after{top:0;transform:rotate(-45deg)}
 .meta-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.82rem;font-weight:500;color:var(--ink-soft)}
 .meta-pill svg{width:15px;height:15px;color:var(--rose-500)}
 .detail-media{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-2);background:#fff;margin-top:26px}
+.detail-media picture{display:block}
 .detail-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .enrol{position:sticky;top:92px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-2)}
 .price-line{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
@@ -484,3 +505,53 @@ body.nav-open .burger span::after{top:0;transform:rotate(-45deg)}
 .back-top{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.07);display:grid;place-items:center;border:0;color:inherit;transition:.3s}
 .back-top:hover{background:var(--rose-500);color:#fff;transform:translateY(-2px)}
 .back-top svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* ============ mobile pass ============ */
+@media (max-width:640px){
+  body{font-size:16px}
+  .lead,p,.feature p,.quote p,.teacher-full p,.course-body .lead,.enrol p,.panel p{font-size:1rem;line-height:1.85}
+  .course-meta,.meta-pill,.chip,.tag,.course-cat,.lesson .t,.includes li,.review p{font-size:.94rem}
+  .btn{min-height:48px;padding:14px 22px}
+  .btn-sm{min-height:44px}
+  .chip-btn{min-height:44px;padding:11px 18px}
+  .lang button{min-height:40px;padding:10px 14px}
+  .burger{width:48px;height:48px}
+  .nav-links.open a{min-height:48px;display:flex;align-items:center}
+  .footer-col a{padding:12px 0;min-height:44px}
+  .socials a,.back-top{width:44px;height:44px}
+  .search input{min-height:46px;font-size:1rem}
+  .cta-form input{min-width:0;width:100%}
+  .brand{min-height:44px}
+  .lang button{min-height:44px;padding:11px 14px}
+  .footer-col a{padding:14px 0}
+  .crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .form-note,.course-body .lead,.quote p,.review p,.teacher-full p,.panel p,.detail .lead,.enrol-success p,.hero-lead,.value span,.info-card span,.site-footer p,.lesson .t,.includes li{font-size:1rem}
+  #courseSort{min-height:46px;font-size:1rem}
+  .portrait{width:min(62%,210px);border-width:6px}
+  .deck{width:min(66%,230px);inset-block-end:4%}
+  .badge-rating{inset-block-start:-6%;inset-inline-end:-2%}
+  .badge-students{display:none}
+  .scene{height:360px}
+  .float-badge{font-size:.78rem;padding:8px 12px}
+}
+@supports (padding: max(0px)){
+  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .site-header{padding-top:env(safe-area-inset-top)}
+  .site-footer{padding-bottom:max(28px, env(safe-area-inset-bottom))}
+  .nav-links.open{inset-inline:max(14px, env(safe-area-inset-left))}
+}
+.about-photo{margin:0 0 clamp(28px,4vw,44px);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-2);aspect-ratio:16/9;background:var(--blush-200)}
+.about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.detail .teacher{flex-wrap:wrap;min-width:0}
+.detail .teacher > span:last-child{min-width:0}
+@media (max-width:640px){.detail .teacher{font-size:.95rem}}
+@media (max-width:640px){.course-summary{font-size:1rem;line-height:1.85}}
+.card3d .thumb{position:relative}
+.card3d .thumb.has-3d img{opacity:0;transition:opacity .5s ease}
+/* Phone: the badges step off the food. The plate is the point of the card, so
+   the rating sits on the card's own corner and the learner count is dropped. */
+@media (max-width:640px){
+  .badge-rating{inset-block-start:-12px;inset-inline-start:-10px;inset-inline-end:auto;font-size:.72rem;padding:7px 11px;gap:7px}
+  .float-badge .mono{width:24px;height:24px;font-size:.64rem}
+  .badge-students{display:none}
+}

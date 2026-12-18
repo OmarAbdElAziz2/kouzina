@@ -14,6 +14,24 @@
   function teacherOf(slug) { return (KZ.teachers || []).filter(function (t) { return t.slug === slug; })[0] || {}; }
   function catOf(slug) { return (KZ.categories || []).filter(function (c) { return c.slug === slug; })[0] || {}; }
 
+  /* Responsive <picture>: AVIF, then WebP, then JPEG, each with 1x/2x widths,
+     explicit intrinsic size so nothing shifts while it loads. */
+  function pic(name, sizes, opts) {
+    var p = (KZ.photos || {})[name];
+    if (!p) return "";
+    var eager = opts && opts.eager;
+    var loading = eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"';
+    var base = "assets/img/photos/" + name + "-";
+    return '<picture>' +
+      '<source type="image/avif" srcset="' + base + p.w + '.avif ' + p.w + 'w, ' + base + p.w2 + '.avif ' + p.w2 + 'w" sizes="' + sizes + '">' +
+      '<source type="image/webp" srcset="' + base + p.w + '.webp ' + p.w + 'w, ' + base + p.w2 + '.webp ' + p.w2 + 'w" sizes="' + sizes + '">' +
+      '<img src="' + base + p.w + '.jpg" srcset="' + base + p.w + '.jpg ' + p.w + 'w, ' + base + p.w2 + '.jpg ' + p.w2 + 'w" sizes="' + sizes +
+      '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(KZ.pick(p.alt, lang())) + '"' + loading + '>' +
+      '</picture>';
+  }
+
+  var CARD_SIZES = "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw";
+
   var I = {
     star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round"/></svg>',
@@ -31,14 +49,14 @@
     return '' +
       '<article class="course-card" data-reveal style="--i:' + (c._i || 0) + '">' +
         '<div class="course-media">' +
-          '<img src="assets/img/' + c.art + '" alt="" loading="lazy" width="400" height="300">' +
+          pic(c.photo, CARD_SIZES) +
           '<span class="chip chip-level">' + esc(KZ.pick(KZ.levels[c.level] || {}, lang())) + '</span>' +
           '<span class="chip chip-price">' + esc(KZ.money(c.price, lang())) + '</span>' +
         '</div>' +
         '<div class="course-body">' +
           '<span class="course-cat">' + esc(KZ.pick(cat.name || {}, lang())) + '</span>' +
           '<h3 class="course-title"><a href="course.html?id=' + encodeURIComponent(c.slug) + '">' + esc(KZ.pick(c.title, lang())) + '</a></h3>' +
-          '<p class="lead" style="font-size:.88rem">' + esc(KZ.pick(c.summary, lang())) + '</p>' +
+          '<p class="course-summary">' + esc(KZ.pick(c.summary, lang())) + '</p>' +
           '<div class="course-meta">' +
             '<span>' + I.play + esc(KZ.lessonCount(c.lessons.length, lang())) + '</span>' +
             '<span>' + I.clock + esc(KZ.hours(c.minutes, lang())) + '</span>' +
@@ -56,7 +74,7 @@
       '<figure class="quote" data-reveal style="--i:' + i + '">' +
         '<p>' + esc(KZ.pick(q.body, lang())) + '</p>' +
         '<figcaption class="quote-by">' +
-          '<span class="mono ' + esc(q.tone || "") + '">' + esc(q.mono) + '</span>' +
+          (q.photo ? '<span class="avatar">' + pic(q.photo, "40px") + '</span>' : '<span class="mono ' + esc(q.tone || "") + '">' + esc(q.mono) + '</span>') +
           '<span><b>' + esc(KZ.pick(q.name, lang())) + '</b><span>' + esc(KZ.pick(q.role, lang())) + '</span></span>' +
         '</figcaption>' +
       '</figure>';
@@ -65,7 +83,7 @@
   function miniTeacher(t) {
     return '' +
       '<a class="mini-teacher" href="teachers.html">' +
-        '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>' +
+        (t.photo ? '<span class="avatar">' + pic(t.photo, "46px") + '</span>' : '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>') +
         '<span><b>' + esc(KZ.pick(t.name, lang())) + '</b><span>' + esc(KZ.pick(t.role, lang())) + '</span></span>' +
       '</a>';
   }
@@ -127,19 +145,45 @@
       $$("[data-reveal]").forEach(function (n) { n.classList.add("is-in"); });
     }
 
-    var scene = $(".scene"), deck = $(".deck");
-    if (scene && deck && !reduce && window.matchMedia("(hover:hover)").matches) {
-      scene.addEventListener("pointermove", function (e) {
-        var r = scene.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        deck.style.setProperty("--ry", (-13 + x * 16).toFixed(2) + "deg");
-        deck.style.setProperty("--rx", (7 - y * 12).toFixed(2) + "deg");
-      });
-      scene.addEventListener("pointerleave", function () {
-        deck.style.setProperty("--ry", "-13deg");
-        deck.style.setProperty("--rx", "7deg");
-      });
+    /* The hero is a still until a capable, wide, fine-pointer viewport proves it
+       can carry the 3D. The 3D is CSS only: no extra bytes, no library, no canvas.
+       It switches on when the scene is in view and pauses when it leaves. */
+    var scene = $("#scene"), deck = $("#deck");
+    if (scene && deck) {
+      var wide = window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches;
+      var cores = navigator.hardwareConcurrency || 4;
+      var mem = navigator.deviceMemory || 4;
+      var capable = !reduce && wide && cores >= 4 && mem >= 4;
+      if (capable && "IntersectionObserver" in window) {
+        var dio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              scene.classList.add("is-3d");
+              deck.classList.remove("is-paused");
+            } else {
+              deck.classList.add("is-paused");
+            }
+          });
+        }, { threshold: 0.2 });
+        dio.observe(scene);
+
+        var raf = 0;
+        scene.addEventListener("pointermove", function (e) {
+          if (!scene.classList.contains("is-3d") || raf) return;
+          raf = requestAnimationFrame(function () {
+            raf = 0;
+            var r = scene.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5;
+            var y = (e.clientY - r.top) / r.height - 0.5;
+            deck.style.setProperty("--ry", (-13 + x * 16).toFixed(2) + "deg");
+            deck.style.setProperty("--rx", (7 - y * 12).toFixed(2) + "deg");
+          });
+        });
+        scene.addEventListener("pointerleave", function () {
+          deck.style.setProperty("--ry", "-13deg");
+          deck.style.setProperty("--rx", "7deg");
+        });
+      }
     }
   }
 
@@ -343,9 +387,9 @@
             '<span class="meta-pill">' + I.clock + esc(KZ.hours(c.minutes, L)) + '</span>' +
             '<span class="meta-pill rating">' + I.star + esc(String(c.rating)) + ' · ' + c.reviews + ' ' + esc(KZ.tx("common.rating")) + '</span>' +
           '</div>' +
-          '<div class="teacher" style="gap:11px"><span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>' +
+          '<div class="teacher" style="gap:11px">' + (t.photo ? '<span class="avatar">' + pic(t.photo, "34px") + '</span>' : '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>') +
             '<span><b style="font-family:var(--font-display)">' + esc(KZ.pick(t.name || {}, L)) + '</b> · ' + esc(KZ.pick(t.role || {}, L)) + '</span></div>' +
-          '<div class="detail-media"><img src="assets/img/' + c.art + '" alt="" width="400" height="300"></div>' +
+          '<div class="detail-media">' + pic(c.photo, "(max-width: 1024px) 92vw, 62vw", { eager: true }) + '</div>' +
         '</div>' +
         '<aside class="enrol" id="enrol">' +
           '<div class="price-line"><span class="price-now">' + esc(KZ.money(c.price, L)) + '</span>' +
@@ -384,7 +428,7 @@
         '</div>' +
         '<div>' +
           '<div class="panel"><h3>' + esc(KZ.tx("detail.yourTeacher")) + '</h3>' +
-            '<div class="teacher-card"><span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>' +
+            '<div class="teacher-card">' + (t.photo ? '<span class="avatar avatar-lg">' + pic(t.photo, "58px") + '</span>' : '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>') +
               '<div><b>' + esc(KZ.pick(t.name || {}, L)) + '</b><span>' + esc(KZ.pick(t.role || {}, L)) + '</span>' +
               '<p>' + esc(KZ.pick(t.bio || {}, L)) + '</p></div></div>' +
           '</div>' +
@@ -461,7 +505,7 @@
         return '<span class="tag">' + esc(s) + '</span>';
       }).join("");
       return '<article class="teacher-full" data-reveal style="--i:' + i + '">' +
-        '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>' +
+        (t.photo ? '<span class="avatar avatar-lg">' + pic(t.photo, "72px") + '</span>' : '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>') +
         '<div><h3>' + esc(KZ.pick(t.name, lang())) + '</h3>' +
           '<div class="role">' + esc(KZ.pick(t.role, lang())) + '</div>' +
           '<p>' + esc(KZ.pick(t.bio, lang())) + '</p>' +
