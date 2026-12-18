@@ -2,7 +2,7 @@
    API_BASE empty  -> the site runs from assets/js/data.js and keeps enrolments
                       in this browser, so the static build is fully usable.
    API_BASE set    -> every call goes to `${API_BASE}/api/kouzina/...`. */
-window.API_BASE = window.API_BASE || "";   /* set before this file loads to point at a live service */
+window.API_BASE = window.API_BASE || "https://instinct-api.vercel.app";   /* set before this file loads to point at a live service */
 window.API_SLUG = "kouzina";
 
 (function () {
