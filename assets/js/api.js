@@ -54,6 +54,19 @@ window.API_SLUG = "kouzina";
     if (!out.teacher) out.teacher = out.teacherSlug || "";
     if (out.teacher && typeof out.teacher === "object") out.teacher = out.teacher.slug || "";
     if (!out.lessons) out.lessons = [];
+    /* The API carries the course facts, not the artwork: the photograph and the
+       illustration live with the build. Borrow them from the local record with
+       the same slug so a course served by the API still shows its photograph. */
+    if (!out.photo || !out.art) {
+      var local = null;
+      (KZ.courses || []).forEach(function (c) { if (c.slug === out.slug) local = c; });
+      if (local) {
+        if (!out.photo) out.photo = local.photo;
+        if (!out.art) out.art = local.art;
+        if (out.rating == null) out.rating = local.rating;
+        if (out.reviews == null) out.reviews = local.reviews;
+      }
+    }
     return out;
   }
 

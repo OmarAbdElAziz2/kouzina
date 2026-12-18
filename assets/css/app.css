@@ -557,3 +557,7 @@ body.nav-open .burger span::after{top:0;transform:rotate(-45deg)}
 }
 .footer-credit{font-size:.76rem;line-height:1.7;color:var(--muted);margin-top:10px;max-width:46ch}
 .card3d .thumb video.hero-loop{display:block;width:100%;height:100%;object-fit:cover;background:var(--blush-100)}
+.hero-media{position:relative;aspect-ratio:4/3;background:var(--blush-100)}
+.hero-media .hero-poster,.hero-media .hero-poster img{display:block;width:100%;height:100%}
+.hero-media .hero-poster img{object-fit:cover}
+.hero-media video.hero-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}

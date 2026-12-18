@@ -20,7 +20,7 @@ const N = +(q.get("n") || 168);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
-renderer.setClearColor(0xfff1f5, 1);
+renderer.setClearColor(0x2b2622, 1);
 if ("outputColorSpace" in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
@@ -77,8 +77,31 @@ stex.colorSpace = THREE.SRGBColorSpace;
 const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 3.0),
   new THREE.MeshBasicMaterial({ map: stex, transparent: true, depthWrite: false }));
 shadow.rotation.x = -Math.PI / 2;
-shadow.position.y = -0.30;
+shadow.position.y = -0.40;
 scene.add(shadow);
+
+/* a real table under the plate: the previous hero photograph sat on a dark
+   stone counter, and a plate on a flat pink field loses that layer */
+const tc = document.createElement("canvas");
+tc.width = tc.height = 256;
+const tg = tc.getContext("2d");
+tg.fillStyle = "#3b3430";
+tg.fillRect(0, 0, 256, 256);
+for (let i = 0; i < 2600; i++) {
+  const x = Math.random() * 256, y = Math.random() * 256;
+  const a = 0.02 + Math.random() * 0.05;
+  tg.fillStyle = Math.random() > 0.5 ? "rgba(255,235,220," + a + ")" : "rgba(0,0,0," + a + ")";
+  tg.fillRect(x, y, 1 + Math.random() * 2, 1 + Math.random() * 2);
+}
+const ttex = new THREE.CanvasTexture(tc);
+ttex.wrapS = ttex.wrapT = THREE.RepeatWrapping;
+ttex.repeat.set(2, 2);
+ttex.colorSpace = THREE.SRGBColorSpace;
+const table = new THREE.Mesh(new THREE.PlaneGeometry(14, 14),
+  new THREE.MeshPhongMaterial({ map: ttex, color: 0xffffff, shininess: 6, specular: 0x1a1512 }));
+table.rotation.x = -Math.PI / 2;
+table.position.y = -0.62;
+scene.add(table);
 
 window.renderFrame = function (i) {
   const t = i / N;
