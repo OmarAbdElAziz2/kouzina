@@ -46,18 +46,29 @@ window.API_SLUG = "kouzina";
     return "KZ-" + out;
   }
 
+  /* The API stores the instructor link as `teacherSlug`; the pages read
+     `course.teacher`. Normalise once, here, so both sources behave the same. */
+  function normalize(course) {
+    if (!course) return course;
+    var out = Object.assign({}, course);
+    if (!out.teacher) out.teacher = out.teacherSlug || "";
+    if (out.teacher && typeof out.teacher === "object") out.teacher = out.teacher.slug || "";
+    if (!out.lessons) out.lessons = [];
+    return out;
+  }
+
   var api = {
     online: online,
     courses: function () {
       if (!online()) return Promise.resolve(KZ.courses.slice());
-      return request("/courses").then(function (d) { return d.courses || []; });
+      return request("/courses").then(function (d) { return (d.courses || []).map(normalize); });
     },
     course: function (slug) {
       if (!online()) {
         var local = KZ.courses.filter(function (c) { return c.slug === slug; })[0] || null;
-        return Promise.resolve(local);
+        return Promise.resolve(normalize(local));
       }
-      return request("/courses/" + encodeURIComponent(slug)).then(function (d) { return d.course || null; });
+      return request("/courses/" + encodeURIComponent(slug)).then(function (d) { return normalize(d.course); });
     },
     teachers: function () {
       if (!online()) return Promise.resolve(KZ.teachers.slice());

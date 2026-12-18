@@ -331,8 +331,9 @@ body.nav-open .burger span::after{top:0;transform:rotate(-45deg)}
 .includes svg{width:17px;height:17px;flex-shrink:0;color:var(--sage);margin-top:3px}
 .enrol-form{margin-top:14px}
 .enrol-success{text-align:center;padding:10px 4px}
-.enrol-success .tick{width:56px;height:56px;border-radius:50%;background:#EAF6EE;color:#2F8B5B;display:grid;place-items:center;margin:0 auto 14px;animation:pop .5s var(--ease)}
+.enrol-success .tick{width:56px;height:56px;flex-shrink:0;border-radius:50%;background:#DDF3E7;color:#1C7A4A;display:grid;place-items:center;margin:0 auto 14px;animation:pop .5s var(--ease)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.enrol-success .tick svg{width:26px;height:26px;stroke-width:2.4}
 .enrol-success b{display:block;font-family:var(--font-display);font-size:1.15rem;margin-bottom:6px}
 .enrol-success p{font-size:.86rem;color:var(--muted);line-height:1.7}
 .ref{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:10px;background:var(--blush-100);border:1px dashed var(--rose-300);font-family:var(--font-display);font-weight:700;color:var(--rose-700);letter-spacing:.04em}
