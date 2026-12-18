@@ -521,8 +521,13 @@
 
   /* ------------------------------------------------ forms */
   function initForms() {
+    /* render() runs again on every language switch, and these two forms live in
+       the HTML rather than being re-created by a render, so binding on each pass
+       stacked a second listener and posted every message twice. Mark them. */
     var news = $("#newsForm");
+    if (news && news.dataset.bound) return;
     if (news) {
+      news.dataset.bound = "1";
       news.addEventListener("submit", function (e) {
         e.preventDefault();
         var input = news.querySelector("input[type=email]");
@@ -537,7 +542,9 @@
       });
     }
     var contact = $("#contactForm");
+    if (contact && contact.dataset.bound) return;
     if (contact) {
+      contact.dataset.bound = "1";
       contact.addEventListener("submit", function (e) {
         e.preventDefault();
         var f = contact.elements;
