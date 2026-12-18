@@ -35,9 +35,6 @@ const jobs = [
   { id: 6653633, name: "teacher-salma", widths: [200, 400], ratio: "1:1", alt: { ar: "الشيف سلمى الحاج تحضّر الطعام في مطبخها", en: "Chef Salma Elhag preparing food in her kitchen" }, use: "instructor:salma-elhag" },
   { id: 36430023, name: "teacher-youssef", widths: [200, 400], ratio: "1:1", alt: { ar: "الشيف يوسف شاكر في مطبخ المطعم", en: "Chef Youssef Shaker in the restaurant kitchen" }, use: "instructor:youssef-shaker" },
   { id: 6223140, name: "about-kitchen", widths: [520, 1040], ratio: "4:3", alt: { ar: "امرأتان تطبخان معاً في مطبخ منزلي", en: "Two women cooking together in a home kitchen" }, use: "about" },
-  { id: 15162040, name: "learner-heba", widths: [96, 192], ratio: "1:1", alt: { ar: "هبة مصطفى", en: "Heba Mostafa" }, use: "testimonial:0" },
-  { id: 38677835, name: "learner-ahmed", widths: [96, 192], ratio: "1:1", alt: { ar: "أحمد الجندي", en: "Ahmed Elgendy" }, use: "testimonial:1" },
-  { id: 29847694, name: "learner-nour", widths: [96, 192], ratio: "1:1", alt: { ar: "نور الشريف", en: "Nour El Sherif" }, use: "testimonial:2" }
 ];
 
 const outDir = path.join(__dirname, "..", "assets", "img", "photos");

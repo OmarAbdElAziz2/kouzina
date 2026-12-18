@@ -74,8 +74,8 @@
       '<figure class="quote" data-reveal style="--i:' + i + '">' +
         '<p>' + esc(KZ.pick(q.body, lang())) + '</p>' +
         '<figcaption class="quote-by">' +
-          (q.photo ? '<span class="avatar">' + pic(q.photo, "40px") + '</span>' : '<span class="mono ' + esc(q.tone || "") + '">' + esc(q.mono) + '</span>') +
-          '<span><b>' + esc(KZ.pick(q.name, lang())) + '</b><span>' + esc(KZ.pick(q.role, lang())) + '</span></span>' +
+          '<span class="mono ' + esc(q.tone || "") + '" aria-hidden="true">' + esc(q.mono) + '</span>' +
+          '<span><span>' + esc(KZ.pick(q.role, lang())) + '</span></span>' +
         '</figcaption>' +
       '</figure>';
   }
@@ -360,8 +360,8 @@
     }).join("");
 
     var reviews = KZ.testimonials.map(function (q) {
-      return '<div class="review"><span class="mono ' + esc(q.tone || "") + '">' + esc(q.mono) + '</span>' +
-        '<div><b>' + esc(KZ.pick(q.name, L)) + '</b><time>' + esc(KZ.pick(q.role, L)) + '</time>' +
+      return '<div class="review"><span class="mono ' + esc(q.tone || "") + '" aria-hidden="true">' + esc(q.mono) + '</span>' +
+        '<div><time>' + esc(KZ.pick(q.role, L)) + '</time>' +
         '<p>' + esc(KZ.pick(q.body, L)) + '</p></div></div>';
     }).join("");
 

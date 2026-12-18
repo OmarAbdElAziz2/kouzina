@@ -140,113 +140,41 @@
  {
   "name": "course-egyptian",
   "use": "course:egyptian-everyday",
-  "source": "https://www.pexels.com/photo/9133003/",
-  "photographer": "Omar Elsharawy",
-  "title": "Food Ingredients on Ceramic Bowls",
-  "licence": "Pexels License — free for commercial use, no attribution required",
+  "source": "https://commons.wikimedia.org/wiki/File:Mahshi_koromb.jpg",
+  "photographer": "Lockesdonkey",
+  "title": "Mahshi koromb (Egyptian-style cabbage rolls), prepared in an Egyptian-American household",
+  "licence": "CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0",
   "alt": {
-   "ar": "أطباق صغيرة فيها العدس والأرز والحمص وصلصة الطماطم لمكونات الكشري",
-   "en": "Bowls of koshari ingredients: lentils, rice, chickpeas and tomato sauce"
+   "ar": "محشي كرنب وكوسة ملفوف على طبق أبيض، من مطبخ مصري",
+   "en": "Egyptian mahshi, stuffed cabbage and courgette rolls, on a white plate"
   },
   "files": [
-   {
-    "file": "course-egyptian-420.avif",
-    "format": "avif",
-    "width": 420,
-    "height": 315,
-    "bytes": 14260
-   },
-   {
-    "file": "course-egyptian-420.webp",
-    "format": "webp",
-    "width": 420,
-    "height": 315,
-    "bytes": 20950
-   },
-   {
-    "file": "course-egyptian-420.jpg",
-    "format": "jpg",
-    "width": 420,
-    "height": 315,
-    "bytes": 25108
-   },
-   {
-    "file": "course-egyptian-840.avif",
-    "format": "avif",
-    "width": 840,
-    "height": 630,
-    "bytes": 39711
-   },
-   {
-    "file": "course-egyptian-840.webp",
-    "format": "webp",
-    "width": 840,
-    "height": 630,
-    "bytes": 56928
-   },
-   {
-    "file": "course-egyptian-840.jpg",
-    "format": "jpg",
-    "width": 840,
-    "height": 630,
-    "bytes": 74232
-   }
+   "course-egyptian-420.avif",
+   "course-egyptian-840.avif",
+   "course-egyptian-420.webp",
+   "course-egyptian-840.webp",
+   "course-egyptian-420.jpg",
+   "course-egyptian-840.jpg"
   ]
  },
  {
   "name": "course-sweets",
   "use": "course:oriental-sweets",
-  "source": "https://www.pexels.com/photo/37871273/",
-  "photographer": "Anthony Rahayel",
-  "title": "Tray of Freshly Baked Pistachio Baklava in Dubai",
-  "licence": "Pexels License — free for commercial use, no attribution required",
+  "source": "https://commons.wikimedia.org/wiki/File:EgyptianKonafaWithCream_PhotoByWaelNawaraKonafa.jpg",
+  "photographer": "Wael Nawara",
+  "title": "Egyptian konafa with cream",
+  "licence": "CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0",
   "alt": {
-   "ar": "صينية بقلاوة بالفستق بعد الخبز",
-   "en": "A tray of freshly baked pistachio baklava"
+   "ar": "قطعة كنافة بالكريمة بعد التحمير، على طبق أبيض",
+   "en": "A piece of Egyptian konafa with cream on a white plate"
   },
   "files": [
-   {
-    "file": "course-sweets-420.avif",
-    "format": "avif",
-    "width": 420,
-    "height": 315,
-    "bytes": 19876
-   },
-   {
-    "file": "course-sweets-420.webp",
-    "format": "webp",
-    "width": 420,
-    "height": 315,
-    "bytes": 32498
-   },
-   {
-    "file": "course-sweets-420.jpg",
-    "format": "jpg",
-    "width": 420,
-    "height": 315,
-    "bytes": 31351
-   },
-   {
-    "file": "course-sweets-840.avif",
-    "format": "avif",
-    "width": 840,
-    "height": 630,
-    "bytes": 65951
-   },
-   {
-    "file": "course-sweets-840.webp",
-    "format": "webp",
-    "width": 840,
-    "height": 630,
-    "bytes": 101514
-   },
-   {
-    "file": "course-sweets-840.jpg",
-    "format": "jpg",
-    "width": 840,
-    "height": 630,
-    "bytes": 103158
-   }
+   "course-sweets-420.avif",
+   "course-sweets-840.avif",
+   "course-sweets-420.webp",
+   "course-sweets-840.webp",
+   "course-sweets-420.jpg",
+   "course-sweets-840.jpg"
   ]
  },
  {
@@ -750,174 +678,6 @@
     "width": 1040,
     "height": 780,
     "bytes": 59132
-   }
-  ]
- },
- {
-  "name": "learner-heba",
-  "use": "testimonial:0",
-  "source": "https://www.pexels.com/photo/15162040/",
-  "photographer": "Tuğçe Açıkyürek",
-  "title": "Smiling Woman Portrait",
-  "licence": "Pexels License — free for commercial use, no attribution required",
-  "alt": {
-   "ar": "هبة مصطفى",
-   "en": "Heba Mostafa"
-  },
-  "files": [
-   {
-    "file": "learner-heba-96.avif",
-    "format": "avif",
-    "width": 96,
-    "height": 96,
-    "bytes": 1319
-   },
-   {
-    "file": "learner-heba-96.webp",
-    "format": "webp",
-    "width": 96,
-    "height": 96,
-    "bytes": 1458
-   },
-   {
-    "file": "learner-heba-96.jpg",
-    "format": "jpg",
-    "width": 96,
-    "height": 96,
-    "bytes": 2073
-   },
-   {
-    "file": "learner-heba-192.avif",
-    "format": "avif",
-    "width": 192,
-    "height": 192,
-    "bytes": 2862
-   },
-   {
-    "file": "learner-heba-192.webp",
-    "format": "webp",
-    "width": 192,
-    "height": 192,
-    "bytes": 3490
-   },
-   {
-    "file": "learner-heba-192.jpg",
-    "format": "jpg",
-    "width": 192,
-    "height": 192,
-    "bytes": 5048
-   }
-  ]
- },
- {
-  "name": "learner-ahmed",
-  "use": "testimonial:1",
-  "source": "https://www.pexels.com/photo/38677835/",
-  "photographer": "Ernest Flowers",
-  "title": "Professional Headshot of a Smiling Man",
-  "licence": "Pexels License — free for commercial use, no attribution required",
-  "alt": {
-   "ar": "أحمد الجندي",
-   "en": "Ahmed Elgendy"
-  },
-  "files": [
-   {
-    "file": "learner-ahmed-96.avif",
-    "format": "avif",
-    "width": 96,
-    "height": 96,
-    "bytes": 1108
-   },
-   {
-    "file": "learner-ahmed-96.webp",
-    "format": "webp",
-    "width": 96,
-    "height": 96,
-    "bytes": 1296
-   },
-   {
-    "file": "learner-ahmed-96.jpg",
-    "format": "jpg",
-    "width": 96,
-    "height": 96,
-    "bytes": 1844
-   },
-   {
-    "file": "learner-ahmed-192.avif",
-    "format": "avif",
-    "width": 192,
-    "height": 192,
-    "bytes": 2362
-   },
-   {
-    "file": "learner-ahmed-192.webp",
-    "format": "webp",
-    "width": 192,
-    "height": 192,
-    "bytes": 2936
-   },
-   {
-    "file": "learner-ahmed-192.jpg",
-    "format": "jpg",
-    "width": 192,
-    "height": 192,
-    "bytes": 4459
-   }
-  ]
- },
- {
-  "name": "learner-nour",
-  "use": "testimonial:2",
-  "source": "https://www.pexels.com/photo/29847694/",
-  "photographer": "Fernando Capetillo",
-  "title": "Casual Portrait of Smiling Woman in Studio",
-  "licence": "Pexels License — free for commercial use, no attribution required",
-  "alt": {
-   "ar": "نور الشريف",
-   "en": "Nour El Sherif"
-  },
-  "files": [
-   {
-    "file": "learner-nour-96.avif",
-    "format": "avif",
-    "width": 96,
-    "height": 96,
-    "bytes": 819
-   },
-   {
-    "file": "learner-nour-96.webp",
-    "format": "webp",
-    "width": 96,
-    "height": 96,
-    "bytes": 682
-   },
-   {
-    "file": "learner-nour-96.jpg",
-    "format": "jpg",
-    "width": 96,
-    "height": 96,
-    "bytes": 1245
-   },
-   {
-    "file": "learner-nour-192.avif",
-    "format": "avif",
-    "width": 192,
-    "height": 192,
-    "bytes": 1680
-   },
-   {
-    "file": "learner-nour-192.webp",
-    "format": "webp",
-    "width": 192,
-    "height": 192,
-    "bytes": 1490
-   },
-   {
-    "file": "learner-nour-192.jpg",
-    "format": "jpg",
-    "width": 192,
-    "height": 192,
-    "bytes": 2734
    }
   ]
  }

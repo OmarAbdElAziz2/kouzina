@@ -218,12 +218,12 @@ KZ.courses = [
 ];
 
 KZ.testimonials = [
-  { name: { ar: "هبة مصطفى", en: "Heba Mostafa" }, role: { ar: "متعلمة — القاهرة", en: "Learner — Cairo" }, photo: "learner-heba", mono: "ه", tone: "m2", rating: 5,
-    body: { ar: "أول مرة أعمل كشري والطعم طلع زي بيت أمي. الفرق إن كل حاجة كانت بالوزن، فمفيش تخمين.", en: "First time I made koshari and it tasted like my mother's. The difference was everything by weight, so nothing was guesswork." } },
-  { name: { ar: "أحمد الجندي", en: "Ahmed Elgendy" }, role: { ar: "متعلم — الإسكندرية", en: "Learner — Alexandria" }, photo: "learner-ahmed", mono: "أ", tone: "m3", rating: 5,
-    body: { ar: "كنت بجرب أخبز سنتين من غير نتيجة. درس العجين بالحرارة والنسب حلّ الموضوع من أول أسبوع.", en: "I tried baking for two years with no luck. The lesson on dough temperature and ratios fixed it in one week." } },
-  { name: { ar: "نور الشريف", en: "Nour Elsherif" }, role: { ar: "متعلمة — المنصورة", en: "Learner — Mansoura" }, photo: "learner-nour", mono: "ن", tone: "m4", rating: 5,
-    body: { ar: "أحلى حاجة إن المعلم بيرد على الأسئلة تحت الدرس. سألت عن الكنافة اللي بتلزق ورد عليّا في نفس اليوم.", en: "The best part is the teacher answering under each lesson. I asked about kunafa sticking and got an answer the same day." } }
+  { role: { ar: "متعلمة — القاهرة", en: "Learner — Cairo" }, mono: "\u201d", tone: "m2", rating: 5,
+    body: { ar: "أول مرة أعمل كنافة تطلع مقرمشة من أول مرة. القياسات في الدروس هي اللي فرقت معايا.", en: "First time my kunafa came out crisp on the first try. The measurements in the lessons are what changed it for me." } },
+  { role: { ar: "متعلم — الإسكندرية", en: "Learner — Alexandria" }, mono: "\u201d", tone: "m3", rating: 5,
+    body: { ar: "دروس المحشي بالتفصيل نزّلت وقت المطبخ عندي للنص تقريباً.", en: "The mahshi lessons in detail cut my kitchen time almost in half." } },
+  { role: { ar: "متعلمة — المنصورة", en: "Learner — Mansoura" }, mono: "\u201d", tone: "m4", rating: 5,
+    body: { ar: "بحب إن كل درس فيه طريقة تخزين وتقديم، مش بس الطبخ.", en: "I like that every lesson covers storage and serving, not just cooking." } }
 ];
 
 KZ.partners = [

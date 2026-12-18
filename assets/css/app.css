@@ -555,3 +555,4 @@ body.nav-open .burger span::after{top:0;transform:rotate(-45deg)}
   .float-badge .mono{width:24px;height:24px;font-size:.64rem}
   .badge-students{display:none}
 }
+.footer-credit{font-size:.76rem;line-height:1.7;color:var(--muted);margin-top:10px;max-width:46ch}
