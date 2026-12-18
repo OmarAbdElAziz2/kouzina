@@ -7,8 +7,8 @@
   "title": "A Woman Wearing Brown Apron Leaning on a Wall with Crossed Arms",
   "licence": "Pexels License — free for commercial use, no attribution required",
   "alt": {
-   "ar": "طاهية ترتدي مريلة بنية واقفة في مطبخها",
-   "en": "A chef in a brown apron standing in her kitchen"
+   "ar": "طاهية ترتدي مريلة بنية",
+   "en": "A chef in a brown apron"
   },
   "files": []
  },
@@ -180,58 +180,15 @@
  {
   "name": "course-salad",
   "use": "course:mediterranean-healthy",
-  "source": "https://www.pexels.com/photo/5191825/",
-  "photographer": "Shameel mukkath",
-  "title": "Fresh Salad in White Ceramic Bowl",
-  "licence": "Pexels License — free for commercial use, no attribution required",
+  "source": "https://www.pexels.com/photo/31819814/",
+  "photographer": "",
+  "title": "Delicious Middle Eastern Mezze Spread on Table",
+  "licence": "Pexels License - free for commercial use, no attribution required",
   "alt": {
-   "ar": "سلطة خضراء طازجة في طبق أبيض",
-   "en": "A fresh green salad in a white bowl"
+   "ar": "مائدة مزة: حمص بالصنوبر ولبنة وبطاطس مشوية",
+   "en": "A mezze table: hummus with pine nuts, labneh and roast potatoes"
   },
-  "files": [
-   {
-    "file": "course-salad-420.avif",
-    "format": "avif",
-    "width": 420,
-    "height": 315,
-    "bytes": 18105
-   },
-   {
-    "file": "course-salad-420.webp",
-    "format": "webp",
-    "width": 420,
-    "height": 315,
-    "bytes": 25304
-   },
-   {
-    "file": "course-salad-420.jpg",
-    "format": "jpg",
-    "width": 420,
-    "height": 315,
-    "bytes": 28432
-   },
-   {
-    "file": "course-salad-840.avif",
-    "format": "avif",
-    "width": 840,
-    "height": 630,
-    "bytes": 53266
-   },
-   {
-    "file": "course-salad-840.webp",
-    "format": "webp",
-    "width": 840,
-    "height": 630,
-    "bytes": 73080
-   },
-   {
-    "file": "course-salad-840.jpg",
-    "format": "jpg",
-    "width": 840,
-    "height": 630,
-    "bytes": 87442
-   }
-  ]
+  "files": []
  },
  {
   "name": "course-grill",
@@ -292,58 +249,15 @@
  {
   "name": "course-cake",
   "use": "course:celebration-cakes",
-  "source": "https://www.pexels.com/photo/22673943/",
-  "photographer": "Rafael Barros",
-  "title": "Slice of Chocolate Cake on Plate",
-  "licence": "Pexels License — free for commercial use, no attribution required",
+  "source": "https://www.pexels.com/photo/7328580/",
+  "photographer": "RDNE Stock project",
+  "title": "Birthday Cake on Table in Apartment",
+  "licence": "Pexels License - free for commercial use, no attribution required",
   "alt": {
-   "ar": "شريحة كيك بطبقات الكريمة على طبق",
-   "en": "A slice of layered cake on a plate"
+   "ar": "تورتة عيد ميلاد كاملة بالشمع على طاولة منزلية",
+   "en": "A whole birthday cake with lit candles on a home table"
   },
-  "files": [
-   {
-    "file": "course-cake-420.avif",
-    "format": "avif",
-    "width": 420,
-    "height": 315,
-    "bytes": 7897
-   },
-   {
-    "file": "course-cake-420.webp",
-    "format": "webp",
-    "width": 420,
-    "height": 315,
-    "bytes": 10700
-   },
-   {
-    "file": "course-cake-420.jpg",
-    "format": "jpg",
-    "width": 420,
-    "height": 315,
-    "bytes": 15364
-   },
-   {
-    "file": "course-cake-840.avif",
-    "format": "avif",
-    "width": 840,
-    "height": 630,
-    "bytes": 19126
-   },
-   {
-    "file": "course-cake-840.webp",
-    "format": "webp",
-    "width": 840,
-    "height": 630,
-    "bytes": 24762
-   },
-   {
-    "file": "course-cake-840.jpg",
-    "format": "jpg",
-    "width": 840,
-    "height": 630,
-    "bytes": 39355
-   }
-  ]
+  "files": []
  },
  {
   "name": "course-coffee",
@@ -398,230 +312,6 @@
     "width": 840,
     "height": 630,
     "bytes": 41900
-   }
-  ]
- },
- {
-  "name": "teacher-mona",
-  "use": "instructor:mona-abdelrahman",
-  "source": "https://www.pexels.com/photo/33615818/",
-  "photographer": "Lucretius Mooka",
-  "title": "Portrait of Smiling Female Chef in Uniform",
-  "licence": "Pexels License — free for commercial use, no attribution required",
-  "alt": {
-   "ar": "الشيف منى عبد الرحمن بزي الطهاة الأبيض",
-   "en": "Chef Mona Abdelrahman in a white chef uniform"
-  },
-  "files": [
-   {
-    "file": "teacher-mona-200.avif",
-    "format": "avif",
-    "width": 200,
-    "height": 200,
-    "bytes": 3767
-   },
-   {
-    "file": "teacher-mona-200.webp",
-    "format": "webp",
-    "width": 200,
-    "height": 200,
-    "bytes": 5158
-   },
-   {
-    "file": "teacher-mona-200.jpg",
-    "format": "jpg",
-    "width": 200,
-    "height": 200,
-    "bytes": 6830
-   },
-   {
-    "file": "teacher-mona-400.avif",
-    "format": "avif",
-    "width": 400,
-    "height": 400,
-    "bytes": 9358
-   },
-   {
-    "file": "teacher-mona-400.webp",
-    "format": "webp",
-    "width": 400,
-    "height": 400,
-    "bytes": 12696
-   },
-   {
-    "file": "teacher-mona-400.jpg",
-    "format": "jpg",
-    "width": 400,
-    "height": 400,
-    "bytes": 17957
-   }
-  ]
- },
- {
-  "name": "teacher-karim",
-  "use": "instructor:karim-fathy",
-  "source": "https://www.pexels.com/photo/27676439/",
-  "photographer": "Kuiyibo Campos",
-  "title": "A man in black shirt and black apron standing in front of a restaurant",
-  "licence": "Pexels License — free for commercial use, no attribution required",
-  "alt": {
-   "ar": "الشيف كريم فتحي في مطعمه",
-   "en": "Chef Karim Fathy in his restaurant"
-  },
-  "files": [
-   {
-    "file": "teacher-karim-200.avif",
-    "format": "avif",
-    "width": 200,
-    "height": 200,
-    "bytes": 3282
-   },
-   {
-    "file": "teacher-karim-200.webp",
-    "format": "webp",
-    "width": 200,
-    "height": 200,
-    "bytes": 4144
-   },
-   {
-    "file": "teacher-karim-200.jpg",
-    "format": "jpg",
-    "width": 200,
-    "height": 200,
-    "bytes": 5518
-   },
-   {
-    "file": "teacher-karim-400.avif",
-    "format": "avif",
-    "width": 400,
-    "height": 400,
-    "bytes": 7836
-   },
-   {
-    "file": "teacher-karim-400.webp",
-    "format": "webp",
-    "width": 400,
-    "height": 400,
-    "bytes": 10116
-   },
-   {
-    "file": "teacher-karim-400.jpg",
-    "format": "jpg",
-    "width": 400,
-    "height": 400,
-    "bytes": 14518
-   }
-  ]
- },
- {
-  "name": "teacher-salma",
-  "use": "instructor:salma-elhag",
-  "source": "https://www.pexels.com/photo/6653633/",
-  "photographer": "Arina Krasnikova",
-  "title": "Woman Wearing Apron Preparing Food",
-  "licence": "Pexels License — free for commercial use, no attribution required",
-  "alt": {
-   "ar": "الشيف سلمى الحاج تحضّر الطعام في مطبخها",
-   "en": "Chef Salma Elhag preparing food in her kitchen"
-  },
-  "files": [
-   {
-    "file": "teacher-salma-200.avif",
-    "format": "avif",
-    "width": 200,
-    "height": 200,
-    "bytes": 3880
-   },
-   {
-    "file": "teacher-salma-200.webp",
-    "format": "webp",
-    "width": 200,
-    "height": 200,
-    "bytes": 5046
-   },
-   {
-    "file": "teacher-salma-200.jpg",
-    "format": "jpg",
-    "width": 200,
-    "height": 200,
-    "bytes": 6377
-   },
-   {
-    "file": "teacher-salma-400.avif",
-    "format": "avif",
-    "width": 400,
-    "height": 400,
-    "bytes": 10149
-   },
-   {
-    "file": "teacher-salma-400.webp",
-    "format": "webp",
-    "width": 400,
-    "height": 400,
-    "bytes": 13044
-   },
-   {
-    "file": "teacher-salma-400.jpg",
-    "format": "jpg",
-    "width": 400,
-    "height": 400,
-    "bytes": 18117
-   }
-  ]
- },
- {
-  "name": "teacher-youssef",
-  "use": "instructor:youssef-shaker",
-  "source": "https://www.pexels.com/photo/36430023/",
-  "photographer": "Willians Huerta",
-  "title": "Professional Chef in Restaurant Kitchen Setting",
-  "licence": "Pexels License — free for commercial use, no attribution required",
-  "alt": {
-   "ar": "الشيف يوسف شاكر في مطبخ المطعم",
-   "en": "Chef Youssef Shaker in the restaurant kitchen"
-  },
-  "files": [
-   {
-    "file": "teacher-youssef-200.avif",
-    "format": "avif",
-    "width": 200,
-    "height": 200,
-    "bytes": 3500
-   },
-   {
-    "file": "teacher-youssef-200.webp",
-    "format": "webp",
-    "width": 200,
-    "height": 200,
-    "bytes": 5358
-   },
-   {
-    "file": "teacher-youssef-200.jpg",
-    "format": "jpg",
-    "width": 200,
-    "height": 200,
-    "bytes": 6804
-   },
-   {
-    "file": "teacher-youssef-400.avif",
-    "format": "avif",
-    "width": 400,
-    "height": 400,
-    "bytes": 8415
-   },
-   {
-    "file": "teacher-youssef-400.webp",
-    "format": "webp",
-    "width": 400,
-    "height": 400,
-    "bytes": 12032
-   },
-   {
-    "file": "teacher-youssef-400.jpg",
-    "format": "jpg",
-    "width": 400,
-    "height": 400,
-    "bytes": 17652
    }
   ]
  },

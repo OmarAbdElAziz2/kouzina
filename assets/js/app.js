@@ -62,8 +62,7 @@
             '<span>' + I.clock + esc(KZ.hours(c.minutes, lang())) + '</span>' +
           '</div>' +
           '<div class="course-foot">' +
-            '<span class="teacher"><span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono || "") + '</span>' + esc(KZ.pick(t.name || {}, lang())) + '</span>' +
-            '<span class="rating">' + I.star + esc(String(c.rating)) + '</span>' +
+            '<span class="teacher"><span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono || "") + '</span>' + esc(KZ.pick(t.role || {}, lang())) + '</span>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -83,8 +82,8 @@
   function miniTeacher(t) {
     return '' +
       '<a class="mini-teacher" href="teachers.html">' +
-        (t.photo ? '<span class="avatar">' + pic(t.photo, "46px") + '</span>' : '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>') +
-        '<span><b>' + esc(KZ.pick(t.name, lang())) + '</b><span>' + esc(KZ.pick(t.role, lang())) + '</span></span>' +
+        '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>' +
+        '<span><b>' + esc(KZ.pick(t.role, lang())) + '</b></span>' +
       '</a>';
   }
 
@@ -225,6 +224,11 @@
   function renderPartners() {
     var track = $("#partnersTrack");
     if (!track) return;
+    if (!KZ.partners.length) {
+      var sec = track.closest("section");
+      if (sec) sec.remove();
+      return;
+    }
     var icons = {
       pot: '<path d="M4 11h16v4a6 6 0 01-6 6h-4a6 6 0 01-6-6z"/><path d="M2 11h20"/>',
       wheat: '<path d="M12 2v20M8 6l4 4 4-4M8 12l4 4 4-4"/>',
@@ -250,12 +254,30 @@
     var t = $("#teacherMini");
     if (t) t.innerHTML = KZ.teachers.map(miniTeacher).join("");
     var q = $("#quotes");
-    if (q) q.innerHTML = KZ.testimonials.map(quoteCard).join("");
+    if (q) {
+      if (!KZ.testimonials.length) {
+        var qs = q.closest("section");
+        if (qs) qs.remove();
+      } else {
+        q.innerHTML = KZ.testimonials.map(quoteCard).join("");
+      }
+    }
   }
 
   function renderStats() {
     var s = $("#stats");
     if (!s) return;
+    /* Real counts, computed from the catalogue: no invented learner numbers. */
+    if (!KZ.stats.length) {
+      var lessons = 0, minutes = 0;
+      KZ.courses.forEach(function (c) { lessons += (c.lessons || []).length; minutes += c.minutes || 0; });
+      KZ.stats = [
+        { value: KZ.courses.length, suffix: "", label: { ar: "دورة منشورة", en: "published courses" } },
+        { value: lessons, suffix: "", label: { ar: "درس مصوّر", en: "video lessons" } },
+        { value: Math.round(minutes / 60), suffix: "", label: { ar: "ساعة محتوى", en: "hours of content" } },
+        { value: KZ.teachers.length, suffix: "", label: { ar: "معلم", en: "instructors" } }
+      ];
+    }
     s.innerHTML = KZ.stats.map(function (st) {
       return '<div class="stat"><b data-count="' + st.value + '" data-suffix="' + (st.suffix || "") +
         '" data-decimals="' + (st.decimals || 0) + '">0</b><span>' + esc(KZ.pick(st.label, lang())) + '</span></div>';
@@ -359,11 +381,7 @@
       '</li>';
     }).join("");
 
-    var reviews = KZ.testimonials.map(function (q) {
-      return '<div class="review"><span class="mono ' + esc(q.tone || "") + '" aria-hidden="true">' + esc(q.mono) + '</span>' +
-        '<div><time>' + esc(KZ.pick(q.role, L)) + '</time>' +
-        '<p>' + esc(KZ.pick(q.body, L)) + '</p></div></div>';
-    }).join("");
+    var reviews = "";
 
     var related = KZ.courses.filter(function (x) { return x.slug !== c.slug; })
       .sort(function (a, b) {
@@ -385,18 +403,14 @@
             '<span class="meta-pill">' + I.level + esc(KZ.pick(KZ.levels[c.level] || {}, L)) + '</span>' +
             '<span class="meta-pill">' + I.play + esc(KZ.lessonCount(c.lessons.length, L)) + '</span>' +
             '<span class="meta-pill">' + I.clock + esc(KZ.hours(c.minutes, L)) + '</span>' +
-            '<span class="meta-pill rating">' + I.star + esc(String(c.rating)) + ' · ' + c.reviews + ' ' + esc(KZ.tx("common.rating")) + '</span>' +
           '</div>' +
-          '<div class="teacher" style="gap:11px">' + (t.photo ? '<span class="avatar">' + pic(t.photo, "34px") + '</span>' : '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>') +
-            '<span><b style="font-family:var(--font-display)">' + esc(KZ.pick(t.name || {}, L)) + '</b> · ' + esc(KZ.pick(t.role || {}, L)) + '</span></div>' +
+          '<div class="teacher" style="gap:11px"><span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>' +
+            '<span><b style="font-family:var(--font-display)">' + esc(KZ.pick(t.role || {}, L)) + '</b></span></div>' +
           '<div class="detail-media">' + pic(c.photo, "(max-width: 1024px) 92vw, 62vw", { eager: true }) + '</div>' +
         '</div>' +
         '<aside class="enrol" id="enrol">' +
           '<div class="price-line"><span class="price-now">' + esc(KZ.money(c.price, L)) + '</span>' +
-            (c.oldPrice ? '<span class="price-old">' + esc(KZ.money(c.oldPrice, L)) + '</span>' : '') +
-            (c.oldPrice ? '<span class="save-badge" dir="ltr">-' + Math.round((1 - c.price / c.oldPrice) * 100) + '%</span>' : '') +
           '</div>' +
-          '<div class="seats"><i></i>' + esc(KZ.tx("detail.seats")) + '</div>' +
           '<a class="btn btn-primary btn-block" href="#enrolForm">' + esc(KZ.tx("detail.enrol")) + '</a>' +
           '<ul class="includes">' +
             ["detail.inc1", "detail.inc2", "detail.inc3", "detail.inc4", "detail.inc5"].map(function (k) {
@@ -428,9 +442,9 @@
         '</div>' +
         '<div>' +
           '<div class="panel"><h3>' + esc(KZ.tx("detail.yourTeacher")) + '</h3>' +
-            '<div class="teacher-card">' + (t.photo ? '<span class="avatar avatar-lg">' + pic(t.photo, "58px") + '</span>' : '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>') +
-              '<div><b>' + esc(KZ.pick(t.name || {}, L)) + '</b><span>' + esc(KZ.pick(t.role || {}, L)) + '</span>' +
-              '<p>' + esc(KZ.pick(t.bio || {}, L)) + '</p></div></div>' +
+            '<div class="teacher-card">' + '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>' +
+              '<div><b>' + esc(KZ.pick(t.role || {}, L)) + '</b><span>' + esc(KZ.pick(t.specialties ? t.specialties[L] : {}, L) || "") + '</span>' +
+              '</div></div>' +
           '</div>' +
           '<div class="panel"><h3>' + esc(KZ.tx("detail.related")) + '</h3>' +
             related.map(function (r) {
@@ -505,14 +519,11 @@
         return '<span class="tag">' + esc(s) + '</span>';
       }).join("");
       return '<article class="teacher-full" data-reveal style="--i:' + i + '">' +
-        (t.photo ? '<span class="avatar avatar-lg">' + pic(t.photo, "72px") + '</span>' : '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>') +
-        '<div><h3>' + esc(KZ.pick(t.name, lang())) + '</h3>' +
-          '<div class="role">' + esc(KZ.pick(t.role, lang())) + '</div>' +
-          '<p>' + esc(KZ.pick(t.bio, lang())) + '</p>' +
+        '<span class="mono ' + esc(t.tone || "") + '">' + esc(t.mono) + '</span>' +
+        '<div><h3>' + esc(KZ.pick(t.role, lang())) + '</h3>' +
+          '<div class="role">' + esc((t.specialties[lang()] || t.specialties.ar).join(" · ")) + '</div>' +
           '<div class="course-meta" style="margin-top:12px">' +
-            '<span class="rating">' + I.star + esc(String(t.rating)) + '</span>' +
             '<span>' + I.play + esc(coursesWord(count)) + '</span>' +
-            '<span>' + I.clock + t.students.toLocaleString("en-US") + ' ' + esc(KZ.tx("teacher.students")) + '</span>' +
           '</div><div class="tags">' + specs + '</div></div>' +
       '</article>';
     }).join("");
