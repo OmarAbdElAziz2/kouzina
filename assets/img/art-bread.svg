@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6F0"/><stop offset="1" stop-color="#FBDDE4"/></linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B87A"/><stop offset="1" stop-color="#C98B4E"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#b1)"/>
+  <circle cx="86" cy="70" r="62" fill="#fff" opacity=".5"/>
+  <circle cx="330" cy="238" r="70" fill="#fff" opacity=".4"/>
+  <ellipse cx="200" cy="236" rx="140" ry="18" fill="#C2375F" opacity=".10"/>
+  <g>
+    <path d="M96 214c-16-24-6-64 26-84 30-19 66-10 78 14 12 24 2 56-24 72-26 16-64 22-80-2Z" fill="url(#b2)"/>
+    <path d="M118 186c14-18 40-26 58-16" stroke="#F6DFC0" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M126 204c16-16 40-22 56-14" stroke="#F6DFC0" stroke-width="7" stroke-linecap="round" fill="none" opacity=".55"/>
+  </g>
+  <g transform="translate(148 34)">
+    <path d="M40 150c-22-10-30-46-8-70 22-24 62-28 84-6 22 22 14 58-10 72-24 14-44 14-66 4Z" fill="#E8C08B"/>
+    <path d="M52 122c16-14 44-16 62-4" stroke="#FFF1DC" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M54 96c16-12 40-14 58-4" stroke="#FFF1DC" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
+  </g>
+  <g fill="#fff" opacity=".85">
+    <circle cx="292" cy="98" r="4"/><circle cx="310" cy="118" r="3"/><circle cx="286" cy="128" r="2.5"/><circle cx="326" cy="96" r="2"/>
+  </g>
+  <g stroke="#C98B4E" stroke-width="3" stroke-linecap="round" opacity=".7">
+    <path d="M300 62v34"/><path d="M300 78l-9-10"/><path d="M300 88l-9-10"/><path d="M300 78l9-10"/><path d="M300 88l9-10"/>
+  </g>
+</svg>

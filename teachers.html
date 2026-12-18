@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعلمون | كوزينة</title>
+<meta name="description" content="أربعة طهاة يعلّمون في كوزينة: حلويات شرقية، مطبخ مصري، عجين ومخبوزات، مشاوي وقهوة مختصة.">
+<meta name="theme-color" content="#FFF8FA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المعلمون | كوزينة">
+<meta property="og:description" content="أربعة طهاة يعلّمون في كوزينة: حلويات شرقية، مطبخ مصري، عجين ومخبوزات، مشاوي وقهوة مختصة.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logo-mark.svg">
+<link rel="preload" href="assets/fonts/Tajawal-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="teachers" data-title-ar="المعلمون | كوزينة" data-title-en="Instructors | Kouzina">
+<a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="كوزينة">
+      <img src="assets/img/logo-mark.svg" alt="" width="42" height="42">
+      <span><span class="brand-name">كوزينة</span><span class="brand-sub" data-i18n="brand.sub">منصة دورات الطبخ العربية</span></span>
+    </a>
+    <nav class="nav-links" aria-label="القائمة الرئيسية">
+      <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+      <a href="courses.html" data-i18n="nav.courses">الدورات</a>
+      <a href="teachers.html" aria-current="page" data-i18n="nav.teachers">المعلمون</a>
+      <a href="about.html" data-i18n="nav.about">عن كوزينة</a>
+      <a href="about.html#contact" data-i18n="nav.contact">تواصل</a>
+      <a class="btn btn-primary nav-cta" href="courses.html" data-i18n="nav.start">ابدأ الآن</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="ar" aria-pressed="true">ع</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="courses.html" data-i18n="nav.start">ابدأ الآن</a>
+      <button class="burger" type="button" aria-expanded="false" aria-label="القائمة" data-i18n-label="nav.menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="مسار التصفح">
+        <a href="index.html" data-i18n="nav.home">الرئيسية</a><span>/</span>
+        <span style="opacity:1;color:var(--ink-soft)" data-i18n="page.teachers.title">المعلمون</span>
+      </nav>
+      <h1 data-i18n="page.teachers.title">المعلمون</h1>
+      <p class="lead" data-i18n="page.teachers.lead">أربعة طهاة، أربع مطابخ مختلفة. كل واحد يشرح ما يعمله كل يوم.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block-start:8px">
+    <div class="wrap"><div class="teachers" id="teacherGrid"></div></div>
+  </section>
+
+  <section class="section" style="padding-block-start:0">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <div>
+          <h2 data-i18n="cta.title">دورتك القادمة تبدأ هذا الأسبوع</h2>
+          <p class="lead" data-i18n="cta.lead">اكتب بريدك، ونرسل لك خطة تعلّم من أربعة أسابيع مع دورة الأساسيات هدية.</p>
+        </div>
+        <div>
+          <form class="cta-form" id="newsForm" novalidate>
+            <input type="email" required data-i18n-ph="cta.placeholder" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" dir="ltr">
+            <button class="btn btn-primary" type="submit" data-i18n="cta.button">أرسل لي الخطة</button>
+          </form>
+          <p class="form-note" data-i18n="cta.note">رسالة واحدة كل أسبوع، وتقدر تلغي في أي وقت.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/img/logo-mark.svg" alt="" width="40" height="40"><b>كوزينة</b></div>
+        <p data-i18n="footer.about">منصة عربية لتعلّم الطبخ: دورات مصوّرة بخطوات واضحة، ومعلمون من مطابخ حقيقية.</p>
+        <div class="socials" style="margin-top:16px">
+          <a href="mailto:hello@kouzina.app" aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 015.5 4h13A2.5 2.5 0 0121 6.5v11A2.5 2.5 0 0118.5 20h-13A2.5 2.5 0 013 17.5zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button class="back-top" type="button" aria-label="أعلى الصفحة" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.col1">المنصة</h4>
+        <a href="courses.html" data-i18n="nav.courses">الدورات</a>
+        <a href="teachers.html" data-i18n="nav.teachers">المعلمون</a>
+        <a href="about.html" data-i18n="nav.about">عن كوزينة</a>
+        <a href="about.html#contact" data-i18n="nav.contact">تواصل</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.col2">المساعدة</h4>
+        <a href="about.html#contact" data-i18n="footer.faq">الأسئلة الشائعة</a>
+        <a href="about.html#contact" data-i18n="footer.terms">الشروط والأحكام</a>
+        <a href="about.html#contact" data-i18n="footer.privacy">سياسة الخصوصية</a>
+        <a href="about.html#contact" data-i18n="footer.refund">سياسة الاسترداد</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.col3">تواصل</h4>
+        <a href="mailto:hello@kouzina.app" dir="ltr">hello@kouzina.app</a>
+        <span style="font-size:.9rem;color:#B99AA5;display:block;padding:5px 0" data-i18n="contact.address">القاهرة، مصر</span>
+        <span style="font-size:.9rem;color:#B99AA5;display:block;padding:5px 0" data-i18n="contact.hours">من الأحد إلى الخميس، ١٠ ص — ٦ م</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 كوزينة — <span data-i18n="footer.rights">جميع الحقوق محفوظة</span></span>
+      <span dir="ltr">kouzina</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

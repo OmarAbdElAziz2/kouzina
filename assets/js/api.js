@@ -1,0 +1,109 @@
+/* كوزينة — data layer.
+   API_BASE empty  -> the site runs from assets/js/data.js and keeps enrolments
+                      in this browser, so the static build is fully usable.
+   API_BASE set    -> every call goes to `${API_BASE}/api/kouzina/...`. */
+window.API_BASE = window.API_BASE || "";   /* set before this file loads to point at a live service */
+window.API_SLUG = "kouzina";
+
+(function () {
+  var KZ = (window.KZ = window.KZ || {});
+
+  function base() { return String(window.API_BASE || "").replace(/\/+$/, ""); }
+  function url(path) { return base() + "/api/" + window.API_SLUG + path; }
+  function online() { return base() !== ""; }
+
+  function readLocal(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+  }
+  function writeLocal(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function request(path, options) {
+    var opts = options || {};
+    var init = { method: opts.method || "GET", headers: { "Accept": "application/json" } };
+    if (opts.body) {
+      init.headers["Content-Type"] = "application/json";
+      init.body = JSON.stringify(opts.body);
+    }
+    return fetch(url(path), init).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error((data && data.error) || ("http_" + res.status));
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function reference() {
+    var alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    var out = "";
+    for (var i = 0; i < 6; i++) out += alphabet[Math.floor(Math.random() * alphabet.length)];
+    return "KZ-" + out;
+  }
+
+  var api = {
+    online: online,
+    courses: function () {
+      if (!online()) return Promise.resolve(KZ.courses.slice());
+      return request("/courses").then(function (d) { return d.courses || []; });
+    },
+    course: function (slug) {
+      if (!online()) {
+        var local = KZ.courses.filter(function (c) { return c.slug === slug; })[0] || null;
+        return Promise.resolve(local);
+      }
+      return request("/courses/" + encodeURIComponent(slug)).then(function (d) { return d.course || null; });
+    },
+    teachers: function () {
+      if (!online()) return Promise.resolve(KZ.teachers.slice());
+      return request("/instructors").then(function (d) { return d.instructors || []; });
+    },
+    testimonials: function () {
+      if (!online()) return Promise.resolve(KZ.testimonials.slice());
+      return request("/testimonials").then(function (d) { return d.testimonials || []; });
+    },
+    partners: function () {
+      if (!online()) return Promise.resolve(KZ.partners.slice());
+      return request("/partners").then(function (d) { return d.partners || []; });
+    },
+    enroll: function (payload) {
+      if (!online()) {
+        var list = readLocal("kz-enrollments", []);
+        var record = {
+          reference: reference(), courseSlug: payload.courseSlug, name: payload.name,
+          email: payload.email, phone: payload.phone || "", coupon: payload.coupon || "",
+          createdAt: new Date().toISOString()
+        };
+        list.push(record);
+        writeLocal("kz-enrollments", list);
+        return Promise.resolve({ ok: true, enrollment: record, storage: "local" });
+      }
+      return request("/enrollments", { method: "POST", body: payload });
+    },
+    message: function (payload) {
+      if (!online()) {
+        var list = readLocal("kz-messages", []);
+        list.push({ id: reference(), at: new Date().toISOString(), subject: payload.subject, email: payload.email });
+        writeLocal("kz-messages", list);
+        return Promise.resolve({ ok: true, storage: "local" });
+      }
+      return request("/messages", { method: "POST", body: payload });
+    },
+    subscribe: function (payload) {
+      if (!online()) {
+        var list = readLocal("kz-subscribers", []);
+        if (list.indexOf(payload.email) === -1) list.push(payload.email);
+        writeLocal("kz-subscribers", list);
+        return Promise.resolve({ ok: true, storage: "local" });
+      }
+      return request("/subscribers", { method: "POST", body: payload });
+    }
+  };
+
+  KZ.api = api;
+})();
