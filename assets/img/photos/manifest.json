@@ -1,16 +1,59 @@
 [
  {
-  "name": "hero-chef",
+  "name": "hero-hands",
   "use": "hero",
-  "source": "https://www.pexels.com/photo/5737830/",
-  "photographer": "RDNE Stock project",
-  "title": "A Woman Wearing Brown Apron Leaning on a Wall with Crossed Arms",
+  "source": "https://www.pexels.com/photo/33593100/",
+  "photographer": "Anhelina Vasylyk",
+  "title": "Hands kneading dough",
   "licence": "Pexels License — free for commercial use, no attribution required",
   "alt": {
-   "ar": "طاهية ترتدي مريلة بنية",
-   "en": "A chef in a brown apron"
+   "ar": "يدان تعجنان عجيناً على سطح مرشوش بالدقيق",
+   "en": "Hands kneading dough on a floured surface"
   },
-  "files": []
+  "files": [
+   {
+    "file": "hero-hands-240.avif",
+    "format": "avif",
+    "width": 240,
+    "height": 240,
+    "bytes": 3405
+   },
+   {
+    "file": "hero-hands-240.webp",
+    "format": "webp",
+    "width": 240,
+    "height": 240,
+    "bytes": 4202
+   },
+   {
+    "file": "hero-hands-240.jpg",
+    "format": "jpg",
+    "width": 240,
+    "height": 240,
+    "bytes": 6549
+   },
+   {
+    "file": "hero-hands-480.avif",
+    "format": "avif",
+    "width": 480,
+    "height": 480,
+    "bytes": 8438
+   },
+   {
+    "file": "hero-hands-480.webp",
+    "format": "webp",
+    "width": 480,
+    "height": 480,
+    "bytes": 10584
+   },
+   {
+    "file": "hero-hands-480.jpg",
+    "format": "jpg",
+    "width": 480,
+    "height": 480,
+    "bytes": 17666
+   }
+  ]
  },
  {
   "name": "hero-dish",

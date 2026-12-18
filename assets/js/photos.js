@@ -3,8 +3,8 @@
    responsive srcset, and the source + photographer + licence for the record. */
 var KZ = (window.KZ = window.KZ || {});
 KZ.photos = {
-  "hero-chef": { alt: { ar: "طاهية ترتدي مريلة بنية", en: "A chef in a brown apron" },
-    w: 240, h: 240, w2: 480, h2: 480, source: "https://www.pexels.com/photo/5737830/", by: "RDNE Stock project", licence: "Pexels License — free for commercial use, no attribution required" },
+  "hero-hands": { alt: { ar: "يدان تعجنان عجيناً على سطح مرشوش بالدقيق", en: "Hands kneading dough on a floured surface" },
+    w: 240, h: 240, w2: 480, h2: 480, source: "https://www.pexels.com/photo/33593100/", by: "Anhelina Vasylyk", licence: "Pexels License — free for commercial use, no attribution required" },
   "hero-dish": { alt: { ar: "طبق كشري مصري بالعدس والصلصة", en: "A plate of Egyptian koshari with lentils and tomato sauce" },
     w: 300, h: 225, w2: 600, h2: 450, source: "https://www.pexels.com/photo/10445962/", by: "MADEINEGYPT.CA", licence: "Pexels License — free for commercial use, no attribution required" },
   "course-knife": { alt: { ar: "يد طاهٍ تقطّع خضاراً على لوح تقطيع", en: "A chef chopping vegetables on a cutting board" },
