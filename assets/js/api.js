@@ -1,8 +1,10 @@
 /* كوزينة — data layer.
-   API_BASE empty  -> the site runs from assets/js/data.js and keeps enrolments
-                      in this browser, so the static build is fully usable.
-   API_BASE set    -> every call goes to `${API_BASE}/api/kouzina/...`. */
-window.API_BASE = window.API_BASE || "https://instinct-api.vercel.app";   /* set before this file loads to point at a live service */
+   The build ships pointed at the live service: every call goes to
+   `${API_BASE}/api/kouzina/...`.
+   A page can set window.API_BASE before this file loads to override it;
+   an empty string runs the site from assets/js/data.js with enrolments kept
+   in this browser, which is what offline development uses. */
+window.API_BASE = window.API_BASE || "https://instinct-api.vercel.app";
 window.API_SLUG = "kouzina";
 
 (function () {
@@ -74,18 +76,21 @@ window.API_SLUG = "kouzina";
     online: online,
     courses: function () {
       if (!online()) return Promise.resolve(KZ.courses.slice());
-      return request("/courses").then(function (d) { return (d.courses || []).map(normalize); });
+      return request("/courses").then(function (d) { return (d.courses || []).map(normalize); })
+        .catch(function () { return KZ.courses.slice().map(normalize); });   /* service down: the local catalogue keeps the page usable */
     },
     course: function (slug) {
       if (!online()) {
         var local = KZ.courses.filter(function (c) { return c.slug === slug; })[0] || null;
         return Promise.resolve(normalize(local));
       }
-      return request("/courses/" + encodeURIComponent(slug)).then(function (d) { return normalize(d.course); });
+      return request("/courses/" + encodeURIComponent(slug)).then(function (d) { return normalize(d.course); })
+        .catch(function () { return normalize(KZ.courses.filter(function (c) { return c.slug === slug; })[0] || null); });
     },
     teachers: function () {
       if (!online()) return Promise.resolve(KZ.teachers.slice());
-      return request("/instructors").then(function (d) { return d.instructors || []; });
+      return request("/instructors").then(function (d) { return d.instructors || []; })
+        .catch(function () { return KZ.teachers.slice(); });
     },
     testimonials: function () {
       if (!online()) return Promise.resolve(KZ.testimonials.slice());
