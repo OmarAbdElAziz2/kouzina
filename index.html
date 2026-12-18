@@ -99,21 +99,11 @@
             <div class="card3d mid" aria-hidden="true"></div>
             <div class="card3d front">
               <div class="thumb">
-                <div class="hero-media">
-                  <picture class="hero-poster">
-                    <source type="image/avif" srcset="assets/img/hero/hero-poster-300.avif 300w, assets/img/hero/hero-poster-600.avif 600w" sizes="300px">
-                    <source type="image/webp" srcset="assets/img/hero/hero-poster-300.webp 300w, assets/img/hero/hero-poster-600.webp 600w" sizes="300px">
-                    <img src="assets/img/hero/hero-poster-600.jpg" width="300" height="225"
-                         alt="طبق كشري مصري بالعدس والصلصة على طبق سيراميك أبيض" decoding="async">
-                  </picture>
-                  <video class="hero-loop" width="300" height="225" muted loop playsinline preload="none"
-                         disablepictureinpicture poster="assets/img/hero/hero-poster-600.webp" aria-hidden="true">
-                    <source src="assets/img/hero/hero-loop-1080.webm" type="video/webm" media="(min-resolution: 2dppx)">
-                    <source src="assets/img/hero/hero-loop-1080.mp4" type="video/mp4" media="(min-resolution: 2dppx)">
-                    <source src="assets/img/hero/hero-loop.webm" type="video/webm">
-                    <source src="assets/img/hero/hero-loop.mp4" type="video/mp4">
-                  </video>
-                </div>
+                <picture>
+                  <source type="image/avif" srcset="assets/img/photos/hero-dish-300.avif 300w, assets/img/photos/hero-dish-600.avif 600w" sizes="(max-width: 640px) 240px, 320px">
+                  <source type="image/webp" srcset="assets/img/photos/hero-dish-300.webp 300w, assets/img/photos/hero-dish-600.webp 600w" sizes="(max-width: 640px) 240px, 320px">
+                  <img src="assets/img/photos/hero-dish-300.jpg" srcset="assets/img/photos/hero-dish-300.jpg 300w, assets/img/photos/hero-dish-600.jpg 600w" sizes="(max-width: 640px) 240px, 320px" width="300" height="225" alt="طبق كشري مصري بالعدس والصلصة" fetchpriority="high" decoding="async">
+                </picture>
               </div>
               <div class="body">
                 <span class="cat" data-i18n="scene.cat">مطبخ مصري</span>
@@ -286,6 +276,6 @@
 <script src="assets/js/i18n.js" defer></script>
 <script src="assets/js/api.js" defer></script>
 <script src="assets/js/app.js" defer></script>
-<script src="assets/js/hero-video.js" defer></script>
+
 </body>
 </html>
